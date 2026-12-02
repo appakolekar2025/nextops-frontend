@@ -1,6 +1,6 @@
 trigger: none
 
-pool: "myagent"
+pool: Azure-Infra-Pool
 
 stages:
   - stage: build
