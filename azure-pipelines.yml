@@ -1,0 +1,27 @@
+trigger: none
+
+pool: "myagent"
+
+stages:
+  - stage: build
+    displayName: build 
+    jobs:
+      - job: build
+        steps:
+        - task: Npm@1
+          displayName: npm install
+          inputs:
+            command: 'install'
+            workingDir: '$(BuildSourcesDirectory)'
+        - task: Npm@1
+          inputs:
+            command: 'custom'
+            workingDir: '$(BuildSourcesDirectory)'
+            customCommand: 'run build'
+
+        - task: PublishBuildArtifacts@1
+          inputs:
+            PathtoPublish: '$(Build.ArtifactStagingDirectory)/dist'
+            ArtifactName: 'nextop-dashboard'
+            publishLocation: 'Container'
+        
